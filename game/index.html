@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SULFUR POST — Caldera Mail Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2744%27 fill=%27%23ffc21f%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="SULFUR POST — game kurir pos udara di kepulauan kaldera"></canvas>
+
+  <!-- Layar judul -->
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <p class="kicker">KURIR POS UDARA · KEPULAUAN KALDERA</p>
+      <h1>SULFUR POST</h1>
+      <p class="subtitle">Caldera Mail Run</p>
+      <p class="blurb">Lepas landas saat matahari terbit, tembus 10 ring termal di atas danau
+        kawah belerang, jatuhkan 3 paket pos ke desa, lalu mendarat mulus di landasan 36.</p>
+      <div class="routes" role="group" aria-label="Pilih rute">
+        <button type="button" class="route-btn" data-route="0">
+          <strong>1 · DAWN CALM</strong><span>Angin sepoi · skor x1.0</span>
+        </button>
+        <button type="button" class="route-btn" data-route="1">
+          <strong>2 · TRADE WIND</strong><span>Pasat + gust · skor x1.5</span>
+        </button>
+        <button type="button" class="route-btn" data-route="2">
+          <strong>3 · ASH SEASON</strong><span>Abu vulkanik · skor x2.2</span>
+        </button>
+      </div>
+      <div class="title-actions">
+        <button type="button" id="start-btn" class="primary">✈ TERBANG SEKARANG (Enter)</button>
+        <button type="button" id="howto-btn" class="ghost">? Cara Main (H)</button>
+        <button type="button" id="mute-btn-title" class="ghost">Suara: ON (M)</button>
+      </div>
+      <p class="best-line" id="best-line"></p>
+      <p class="controls-line">Shift/R throttle · W/S pitch · A/D roll · Q/E yaw · Space jatuhkan paket · C kamera · P jeda</p>
+    </div>
+  </section>
+
+  <!-- Panel bantuan -->
+  <section id="howto-screen" class="overlay hidden">
+    <div class="card">
+      <h2>Cara Main</h2>
+      <div class="howto-grid">
+        <div>
+          <h3>Misi</h3>
+          <ol>
+            <li>Lepas landas dari landasan 36 (throttle penuh, angkat hidung di ~60 kt).</li>
+            <li>Tembus <b>10 ring termal emas</b> berurutan — cepat beruntun = kombo.</li>
+            <li>Jatuhkan <b>3 paket pos</b> ke bantalan desa (Space). Penanda jatuh hijau = saatnya!</li>
+            <li>Mendarat kembali di landasan 36: lembut, pelan, di tengah garis = grade S.</li>
+          </ol>
+          <h3>Tips kurir</h3>
+          <ul>
+            <li>Kolom uap di atas vent belerang = <b>termal</b>: naik gratis, hemat fuel.</li>
+            <li>Terlalu lambat + hidung tinggi = <b>stall</b>. Turunkan hidung!</li>
+            <li>Hindari awan abu dan kawanan burung.</li>
+            <li>Paket di lambung bikin pesawat berat — handling membaik setelah dijatuhkan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kontrol</h3>
+          <table class="keys">
+            <tr><td>Enter / klik</td><td>Mulai</td></tr>
+            <tr><td>1 / 2 / 3</td><td>Pilih rute</td></tr>
+            <tr><td>W S / ↑ ↓</td><td>Pitch (hidung naik/turun)</td></tr>
+            <tr><td>A D / ← →</td><td>Roll (bank kiri/kanan)</td></tr>
+            <tr><td>Q / E</td><td>Yaw / rudder</td></tr>
+            <tr><td>Shift / R</td><td>Throttle naik</td></tr>
+            <tr><td>Ctrl / F</td><td>Throttle turun</td></tr>
+            <tr><td>Roda mouse</td><td>Throttle</td></tr>
+            <tr><td>Gerak mouse</td><td>Steering halus (T = on/off)</td></tr>
+            <tr><td>Space</td><td>Jatuhkan paket pos</td></tr>
+            <tr><td>C</td><td>Kamera chase / kokpit</td></tr>
+            <tr><td>P / Esc</td><td>Jeda / lanjut</td></tr>
+            <tr><td>M</td><td>Bisu / suara</td></tr>
+            <tr><td>H</td><td>Panel bantuan ini</td></tr>
+            <tr><td>Backspace</td><td>Kembali ke judul</td></tr>
+          </table>
+        </div>
+      </div>
+      <button type="button" id="howto-close" class="primary">Tutup (H)</button>
+    </div>
+  </section>
+
+  <!-- Jeda -->
+  <section id="pause-screen" class="overlay hidden">
+    <div class="card narrow">
+      <h2>⏸ Jeda</h2>
+      <p id="pause-summary"></p>
+      <button type="button" id="resume-btn" class="primary">▶ Lanjut Terbang (P)</button>
+      <button type="button" id="restart-btn" class="ghost">↻ Ulang dari Landasan</button>
+      <button type="button" id="camera-btn" class="ghost">Ganti Kamera (C)</button>
+      <button type="button" id="mute-btn-pause" class="ghost">Suara: ON (M)</button>
+      <button type="button" id="menu-btn-pause" class="ghost">⌂ Menu Utama (Backspace)</button>
+    </div>
+  </section>
+
+  <!-- Hasil -->
+  <section id="result-screen" class="overlay hidden">
+    <div class="card">
+      <p class="kicker">POS KALDERA TERKIRIM</p>
+      <h2 id="result-title">Pendaratan Sempurna!</h2>
+      <div class="grade-row">
+        <div id="grade-badge">S</div>
+        <div>
+          <p id="result-score"></p>
+          <p id="result-detail"></p>
+        </div>
+      </div>
+      <table class="breakdown" id="breakdown-table"></table>
+      <div class="title-actions">
+        <button type="button" id="again-btn" class="primary">✈ Terbang Lagi (Enter)</button>
+        <button type="button" id="menu-btn-result" class="ghost">⌂ Menu Utama (Backspace)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crash -->
+  <section id="crash-screen" class="overlay hidden">
+    <div class="card narrow">
+      <p class="kicker danger">PESAWAT POS JATUH</p>
+      <h2>💥 Crash!</h2>
+      <p id="crash-cause"></p>
+      <p id="crash-score"></p>
+      <button type="button" id="retry-btn" class="primary">✈ Coba Lagi (Enter)</button>
+      <button type="button" id="menu-btn-crash" class="ghost">⌂ Menu Utama (Backspace)</button>
+    </div>
+  </section>
+
+  <!-- Tombol HUD kecil saat terbang -->
+  <nav id="hud-buttons" class="hidden" aria-label="Tombol permainan">
+    <button type="button" id="hud-pause" title="Jeda (P)">⏸</button>
+    <button type="button" id="hud-camera" title="Kamera (C)">CAM</button>
+    <button type="button" id="hud-mute" title="Suara (M)">SND</button>
+    <button type="button" id="hud-howto" title="Bantuan (H)">?</button>
+    <button type="button" id="hud-cargo" title="Jatuhkan paket (Space)">✉ Jatuhkan</button>
+  </nav>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

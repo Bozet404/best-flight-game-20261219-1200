@@ -1,0 +1,113 @@
+/* SULFUR POST — gaya UI terang sunrise, panel kaca gelap kontras tinggi. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #2f7fd6, #7ec3ee 55%, #ffe3ae);
+  display: grid; place-items: center; overflow: hidden; color: #12303f;
+}
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 24px 70px rgba(10, 50, 80, 0.45);
+  border-radius: 10px; overflow: hidden; background: #7ec3ee;
+}
+#game { width: 100%; height: 100%; display: block; }
+.overlay {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  padding: 2.2%; z-index: 5;
+}
+.hidden { display: none !important; }
+
+#title-screen { place-items: center start; padding-left: 3.5%; }
+.title-card {
+  width: min(720px, 62%); text-align: center;
+  background: linear-gradient(165deg, rgba(10, 42, 62, 0.84), rgba(14, 74, 104, 0.78));
+  border: 3px solid #ffd76a; border-radius: 22px;
+  padding: 20px 34px 16px; color: #fff;
+  box-shadow: 0 18px 50px rgba(0, 30, 50, 0.5);
+}
+.kicker { letter-spacing: 0.32em; font-size: 13px; font-weight: 800; color: #ffd76a; }
+.kicker.danger { color: #ff8a70; }
+h1 {
+  font-size: clamp(46px, 7vw, 76px); line-height: 0.98; font-weight: 950;
+  letter-spacing: 0.02em; color: #fff;
+  text-shadow: 0 4px 0 #c47b00, 0 10px 28px rgba(0,0,0,0.45);
+}
+.subtitle { font-size: clamp(20px, 2.6vw, 30px); font-weight: 800; color: #ffe27a; letter-spacing: 0.14em; }
+.blurb { margin: 12px auto 16px; max-width: 700px; font-size: 16.5px; line-height: 1.45; color: #e8f6ff; }
+
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.route-btn {
+  cursor: pointer; text-align: left; border-radius: 14px; padding: 13px 15px;
+  background: rgba(255,255,255,0.10); border: 2.5px solid rgba(255,255,255,0.35); color: #fff;
+  transition: transform 0.12s, background 0.12s, border-color 0.12s;
+}
+.route-btn strong { display: block; font-size: 17px; letter-spacing: 0.03em; }
+.route-btn span { display: block; margin-top: 4px; font-size: 13.5px; color: #cfeffb; line-height: 1.35; }
+.route-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.18); }
+.route-btn.selected {
+  background: linear-gradient(160deg, #ffc21f, #ff9d2e); border-color: #fff3c4; color: #4a2c00;
+  box-shadow: 0 8px 22px rgba(255, 160, 20, 0.45);
+}
+.route-btn.selected span { color: #5f3a00; }
+
+.title-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+button.primary, button.ghost {
+  cursor: pointer; border-radius: 999px; font-weight: 900; font-size: 17px;
+  padding: 13px 26px; border: 2.5px solid transparent; transition: transform 0.12s, filter 0.12s;
+}
+button.primary {
+  background: linear-gradient(160deg, #2ee66b, #17b34e); color: #053312;
+  border-color: #c9ffd9; box-shadow: 0 10px 24px rgba(23, 179, 78, 0.45);
+}
+button.ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.45); }
+button.primary:hover, button.ghost:hover { transform: translateY(-2px); filter: brightness(1.07); }
+button:active { transform: translateY(0) scale(0.98); }
+.best-line { margin-top: 13px; font-weight: 800; color: #ffe27a; min-height: 20px; }
+.controls-line { margin-top: 4px; font-size: 13.5px; color: #bfe6f5; }
+
+.card {
+  width: min(860px, 95%); max-height: 94%; overflow: auto;
+  background: linear-gradient(165deg, rgba(10, 42, 62, 0.94), rgba(14, 74, 104, 0.92));
+  border: 3px solid #ffd76a; border-radius: 20px; padding: 26px 34px; color: #fff;
+  box-shadow: 0 18px 50px rgba(0, 30, 50, 0.55); text-align: center;
+}
+.card.narrow { width: min(460px, 94%); display: grid; gap: 12px; }
+.card h2 { font-size: 38px; font-weight: 950; margin-bottom: 12px; }
+.card p { font-size: 16.5px; line-height: 1.5; color: #e8f6ff; }
+.howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: left; margin-bottom: 14px; }
+.howto-grid h3 { color: #ffd76a; margin: 8px 0 5px; font-size: 17px; }
+.howto-grid li { margin: 0 0 4px 20px; line-height: 1.38; font-size: 14.5px; color: #e8f6ff; }
+#howto-screen .card { padding: 18px 30px; }
+#howto-screen h2 { font-size: 30px; margin-bottom: 6px; }
+table.keys, table.breakdown { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.keys td { padding: 3px 8px; border-bottom: 1px solid rgba(255,255,255,0.16); color: #e8f6ff; font-size: 14px; }
+table.keys td:first-child { font-weight: 900; color: #ffe27a; white-space: nowrap; }
+table.breakdown { margin: 16px 0 20px; font-size: 16.5px; }
+table.breakdown td { padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,0.16); text-align: left; color: #e8f6ff; }
+table.breakdown td:last-child { text-align: right; font-weight: 900; color: #fff; }
+table.breakdown tr.total td { border-top: 3px solid #ffd76a; font-size: 21px; color: #ffe27a; }
+
+.grade-row { display: flex; gap: 24px; align-items: center; justify-content: center; margin: 8px 0 4px; text-align: left; }
+#grade-badge {
+  width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 68px; font-weight: 950; color: #4a2c00;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #ffc21f 60%, #e08a00);
+  border: 5px solid #fff3c4; box-shadow: 0 12px 30px rgba(255, 160, 20, 0.55);
+}
+#result-score { font-size: 30px; font-weight: 950; color: #fff; }
+#result-detail { font-size: 16px; color: #cfeffb; max-width: 520px; }
+
+#hud-buttons {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 9px; z-index: 4;
+}
+#hud-buttons button {
+  cursor: pointer; border-radius: 999px; border: 2px solid rgba(255,215,106,0.9);
+  background: rgba(10, 38, 54, 0.82); color: #fff; font-weight: 900; font-size: 16px;
+  padding: 8px 15px; min-width: 48px;
+}
+#hud-buttons button:hover { background: rgba(20, 70, 98, 0.92); }
+#hud-cargo { background: linear-gradient(160deg, #ffc21f, #ff9d2e); color: #4a2c00; border-color: #fff3c4; }
